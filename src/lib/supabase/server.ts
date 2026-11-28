@@ -8,7 +8,12 @@ export async function createClient({ writable = false }: { writable?: boolean } 
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
     "";
-  const cookieStore = await cookies();
+  let cookieStore: Awaited<ReturnType<typeof cookies>> | null = null;
+  try {
+    cookieStore = await cookies();
+  } catch {
+    // cookies() is not available during static generation
+  }
 
   return createServerClient(url, key, {
     cookieOptions: {
@@ -18,10 +23,10 @@ export async function createClient({ writable = false }: { writable?: boolean } 
     },
     cookies: {
       getAll() {
-        return cookieStore.getAll();
+        return cookieStore ? cookieStore.getAll() : [];
       },
       setAll(cookiesToSet) {
-        if (!writable) return;
+        if (!writable || !cookieStore) return;
         try {
           for (const { name, value, options } of cookiesToSet) {
             cookieStore.set(name, value, {

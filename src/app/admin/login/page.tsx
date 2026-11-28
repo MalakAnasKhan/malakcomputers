@@ -1,12 +1,12 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { loginAction } from "./actions";
 import { Icon } from "@/components/ui/icon";
 
-export default function AdminLoginPage() {
+function AdminLoginForm() {
   const [state, formAction, isPending] = useActionState(loginAction, undefined);
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get("redirectTo") || "/admin/products";
@@ -113,6 +113,14 @@ export default function AdminLoginPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function AdminLoginPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#101114]" />}>
+      <AdminLoginForm />
+    </Suspense>
   );
 }
 
