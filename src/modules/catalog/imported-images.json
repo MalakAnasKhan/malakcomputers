@@ -1,1 +1,26 @@
-{}
+{
+  "sample-graphics-card": [
+    "/products/sample-graphics-card/1.webp",
+    "/products/sample-graphics-card/2.webp",
+    "/products/sample-graphics-card/3.webp",
+    "/products/sample-graphics-card/4.webp"
+  ],
+  "sample-memory": [
+    "/products/sample-memory-kit/1.webp",
+    "/products/sample-memory-kit/2.webp",
+    "/products/sample-memory-kit/3.webp",
+    "/products/sample-memory-kit/4.webp"
+  ],
+  "sample-processor": [
+    "/products/sample-processor/1.webp",
+    "/products/sample-processor/2.webp",
+    "/products/sample-processor/3.webp",
+    "/products/sample-processor/4.webp"
+  ],
+  "sample-storage": [
+    "/products/sample-storage-drive/1.webp",
+    "/products/sample-storage-drive/2.webp",
+    "/products/sample-storage-drive/3.webp",
+    "/products/sample-storage-drive/4.webp"
+  ]
+}

@@ -1,5 +1,16 @@
 [
   {
+    "id": "image-x870e-aorus-pro-ice",
+    "slug": "x870e-aorus-pro-ice",
+    "name": "X870E Aorus Pro Ice",
+    "images": [
+      "/products/x870e-aorus-pro-ice/1.webp",
+      "/products/x870e-aorus-pro-ice/2.webp",
+      "/products/x870e-aorus-pro-ice/3.webp",
+      "/products/x870e-aorus-pro-ice/4.webp"
+    ]
+  },
+  {
     "id": "image-z890-aorus-pro-ice",
     "slug": "z890-aorus-pro-ice",
     "name": "Z890 Aorus Pro Ice",

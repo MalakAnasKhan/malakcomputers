@@ -225,7 +225,7 @@ test("production metadata uses canonical URLs, real images and explicit sample e
   assert.deepEqual(metadata.alternates, { canonical: `${site.url}/products/test-a` });
   assert.deepEqual(metadata.robots, { index: true, follow: true });
   assert.equal(metadata.openGraph?.title, `Fixture product | ${site.name}`);
-  assert.ok(JSON.stringify(metadata.openGraph).includes(`${site.url}/images/catalog/`));
+  assert.ok(JSON.stringify(metadata.openGraph).includes(`${site.url}/products/`) || JSON.stringify(metadata.openGraph).includes(`${site.url}/images/catalog/`));
   assert.ok(metadata.twitter && "card" in metadata.twitter);
   assert.equal(metadata.twitter.card, "summary_large_image");
   assert.deepEqual(pageMetadata("Sample", "Preview", "/products/sample-item", true).robots, { index: false, follow: false });
